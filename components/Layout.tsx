@@ -9,6 +9,7 @@ import { CartProvider } from "@/context/CartContext"
 import LoginForm from "./auth/login-form"
 import RegisterForm from "./auth/register-form"
 import UserAccount from "./auth/user-account"
+import Image from "next/image"
 
 interface LayoutProps {
   children: React.ReactNode
@@ -88,13 +89,55 @@ const Layout = ({ children }: LayoutProps) => {
     }
   };
 
+  const isAuthView =
+    currentView === "iniciar-sesion" ||
+    currentView === "registrarse" ||
+    currentView === "mi-cuenta"
+
   return (
     <CartProvider>
-      <div className="flex flex-col min-h-screen">
-        <Header setCurrentPage={handleNavigation} />
-        <main className="flex-grow">{renderAuthContent()}</main>
-        <Footer setCurrentPage={handleNavigation} />
-      </div>
+      {isAuthView ? (
+        <div className="min-h-screen bg-white text-slate-900 flex flex-col">
+          <header className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentView(null)
+                router.push("/")
+              }}
+              className="flex items-center gap-3 text-left"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm">
+                <Image
+                  src="/icono.png"
+                  alt="Logo Mininazen"
+                  width={32}
+                  height={32}
+                  className="h-7 w-7 object-contain"
+                  priority
+                />
+              </div>
+              <div className="flex flex-col leading-tight">
+                <span className="text-xs font-semibold tracking-[0.28em] uppercase text-slate-700">
+                  Mininazen
+                </span>
+                <span className="text-[11px] text-slate-500">Velas aromáticas artesanales</span>
+              </div>
+            </button>
+          </header>
+          <main className="flex-1 flex justify-center">
+            <div className="w-full max-w-3xl px-4">
+              {renderAuthContent()}
+            </div>
+          </main>
+        </div>
+      ) : (
+        <div className="flex flex-col min-h-screen bg-background text-foreground">
+          <Header setCurrentPage={handleNavigation} />
+          <main className="flex-grow">{renderAuthContent()}</main>
+          <Footer setCurrentPage={handleNavigation} />
+        </div>
+      )}
     </CartProvider>
   );
 };

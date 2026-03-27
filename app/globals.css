@@ -348,8 +348,9 @@
 
 nav {
   font-family: 'Montserrat', sans-serif;
-  background-color: #edf1f3;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  background-color: #ffffff;
+  border-bottom: 1px solid #e3e7ec;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -406,22 +407,23 @@ nav ul li {
 
 nav ul li a {
   display: block;
-  color: #333;
-  font-size: clamp(0.75rem, 2vw, 1rem);
+  color: #1f2933;
+  font-size: clamp(0.8rem, 1.8vw, 0.95rem);
   font-weight: 500;
   text-decoration: none;
-  letter-spacing: 0.05em;
-  padding: clamp(0.5rem, 2vw, 1rem) clamp(0.5rem, 2vw, 1rem);
-  transition: color 0.3s ease-in-out, transform 0.2s ease-in-out;
+  letter-spacing: 0.14em;
+  padding: 0.85rem 1.35rem;
+  transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
   text-transform: uppercase;
   white-space: nowrap;
   box-sizing: border-box;
   outline: none;
+  border-bottom: 2px solid transparent;
 }
 
 nav ul li a:hover {
-  color: #9db4cc;
-  transform: scale(1.03);
+  color: #7b8da8;
+  border-bottom-color: #a6b7d1;
 }
 
 nav ul li a:focus {
@@ -429,8 +431,8 @@ nav ul li a:focus {
 }
 
 nav ul li a.active {
-  color: #9db4cc;
-  font-weight: 700;
+  color: #7b8da8;
+  border-bottom-color: #a6b7d1;
 }
 
 @media (max-width: 768px) {

@@ -95,7 +95,7 @@ const Header = ({ setCurrentPage }: HeaderProps) => {
   return (
     <header className="w-full">
       {/* Top bar */}
-      <div className="top-bar bg-[#e6ecf5] py-5 px-6">
+      <div className="top-bar bg-white border-b border-slate-100 py-3 px-6">
         <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
           {/* Enlace izquierdo (Icono - Logo) */}
           <div>
@@ -116,7 +116,7 @@ const Header = ({ setCurrentPage }: HeaderProps) => {
           </div>
 
           {/* Íconos + buscador */}
-          <div className="flex items-center space-x-6 text-[#4b4b4b]">
+          <div className="flex items-center space-x-6 text-slate-700">
             <div className="relative hidden md:block" ref={searchRef}>
               <input
                 type="text"
@@ -124,10 +124,10 @@ const Header = ({ setCurrentPage }: HeaderProps) => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setIsSearchFocused(true)}
-                className="bg-transparent border-b border-[#4b4b4b] focus:outline-none focus:border-[#a384a3] placeholder-[#7d7d7d] pl-8 pr-4 py-2 text-base font-light w-[220px] md:w-[260px]"
+                className="bg-transparent border-b border-slate-400 focus:outline-none focus:border-[#a384a3] placeholder:text-slate-400 pl-8 pr-4 py-1.5 text-sm font-light w-[220px] md:w-[260px]"
               />
               <Search
-                className="absolute left-1.5 top-1/2 transform -translate-y-1/2 h-5 w-5 text-[#4b4b4b] cursor-pointer"
+                className="absolute left-1.5 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-500 cursor-pointer"
                 onClick={() => setIsSearchFocused(true)}
               />
 
@@ -171,7 +171,7 @@ const Header = ({ setCurrentPage }: HeaderProps) => {
 
             {/* Ícono lupa solo en móvil */}
             <button onClick={toggleMobileSearch} className="block md:hidden" aria-label="Buscar">
-              <Search className="h-6 w-6 text-[#4b4b4b]" />
+              <Search className="h-5 w-5 text-slate-600" />
             </button>
 
             <div className="relative" ref={cartRef}>
@@ -182,7 +182,7 @@ const Header = ({ setCurrentPage }: HeaderProps) => {
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-7 w-7 md:h-8 md:w-8 text-[#4b4b4b]"
+                  className="h-6 w-6 md:h-7 md:w-7 text-slate-700"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -195,7 +195,7 @@ const Header = ({ setCurrentPage }: HeaderProps) => {
                   />
                 </svg>
                 {itemCount > 0 && (
-                  <span className="absolute -top-3 -right-2 h-6 w-6 rounded-full bg-[#8894a7] text-white text-[10px] md:text-[14px] flex items-center justify-center font-semibold shadow-md">
+                  <span className="absolute -top-3 -right-2 h-5 w-5 rounded-full bg-[#a6b7d1] text-white text-[10px] md:text-[12px] flex items-center justify-center font-semibold shadow-md">
                     {itemCount}
                   </span>
                 )}
@@ -339,27 +339,40 @@ const Header = ({ setCurrentPage }: HeaderProps) => {
               )}
             </div>
 
+            {/* Selector de moneda / país */}
+            <div className="hidden md:flex items-center gap-2 text-[11px] text-slate-700">
+              <div className="inline-flex items-center justify-center h-4 w-6 rounded-full border border-slate-300 bg-white px-[1px]">
+                <span className="h-3 w-[7px] rounded-l-full bg-red-600" />
+                <span className="h-3 w-[7px] bg-white" />
+                <span className="h-3 w-[7px] rounded-r-full bg-red-600" />
+              </div>
+              <span className="tracking-[0.16em]">PEN S/</span>
+            </div>
+
             {/* Icono de perfil de usuario */}
             <div className="relative" ref={profileRef}>
               <button
                 onClick={toggleProfileMenu}
-                className="relative flex items-center text-[#4b4b4b] hover:text-[#a6b7d1] transition-colors"
+                className="relative flex items-center text-slate-700 hover:text-[#a6b7d1] transition-colors"
                 aria-label="Perfil de usuario"
               >
-                <User className="h-7 w-7 md:h-8 md:w-8" />
+                <User className="h-6 w-6 md:h-7 md:w-7" />
               </button>
 
               {/* Menú desplegable de perfil */}
               {isProfileMenuOpen && (
-                <div className="absolute right-0 top-full mt-2 w-56 bg-white shadow-lg z-50 border border-gray-200 rounded-sm overflow-hidden profile-menu-animation">
-                  <div className="py-2">
+                <div className="absolute right-0 top-full mt-3 w-60 bg-white shadow-md z-50 border border-slate-100 rounded-2xl overflow-hidden profile-menu-animation">
+                  <div className="px-4 pt-3 pb-1 text-[11px] uppercase tracking-[0.26em] text-slate-500">
+                    Cuenta
+                  </div>
+                  <div className="py-1">
                     <a
                       href="#"
                       onClick={(e) => {
                         handleNavigation("mi-cuenta", e)
                         setIsProfileMenuOpen(false)
                       }}
-                      className="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-[#f8f0f8] hover:text-[#a384a3] transition-colors"
+                      className="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#a384a3] transition-colors"
                     >
                       <User className="h-4 w-4 mr-3" />
                       <span>Mi Cuenta</span>
@@ -370,7 +383,7 @@ const Header = ({ setCurrentPage }: HeaderProps) => {
                         handleNavigation("iniciar-sesion", e)
                         setIsProfileMenuOpen(false)
                       }}
-                      className="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-[#f8f0f8] hover:text-[#a384a3] transition-colors"
+                      className="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#a384a3] transition-colors"
                     >
                       <LogIn className="h-4 w-4 mr-3" />
                       <span>Iniciar Sesión</span>
@@ -381,7 +394,7 @@ const Header = ({ setCurrentPage }: HeaderProps) => {
                         handleNavigation("registrarse", e)
                         setIsProfileMenuOpen(false)
                       }}
-                      className="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-[#f8f0f8] hover:text-[#a384a3] transition-colors"
+                      className="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#a384a3] transition-colors"
                     >
                       <UserPlus className="h-4 w-4 mr-3" />
                       <span>Registrarse</span>
